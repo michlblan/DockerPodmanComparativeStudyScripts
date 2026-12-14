@@ -13,6 +13,6 @@ and Podman.
 
 ### Measured data
 
-Measure data can be found in [Relases]()
+Measure data can be found in [Relases](https://github.com/michlblan/DockerPodmanComparativeStudyScripts/releases/tag/DataRelease)
 
 
