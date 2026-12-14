@@ -15,7 +15,7 @@ def measure(config):
 		cmd = ["sudo", "podman"]
 	else:
 		cmd = ["podman"]
-	
+
 	name  = "benchmark-api"
 
 	run = cmd + [
