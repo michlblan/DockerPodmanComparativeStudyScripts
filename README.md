@@ -1,18 +1,27 @@
-# Source codes and measurement results for Docker-Podman Comparative study
+# Docker and Podman: A Comparative Study – scripts and data
 
-This repository contains sources and results for comparative study of Docker
-and Podman.
+This repository contains the test application and measurement scripts for the
+study *Docker and Podman: A Comparative Study*.
 
-### Files and descriptions
+## Files
 
-- ``app.py`` - contains source of the benchmarking web server app
-- ``benchmark_start.py`` - Measures cold/ready container startup time in
-  milliseconds
-- ``benchmark_resources.py``, ``run_e3.py``, ``run_e2.py`` - Measure throughput,
-  latency and resource usage
+- `app.py`, `Dockerfile`, `requirements.txt` – test application (FastAPI, single
+  Uvicorn worker) and its container image
+- `benchmark_start.py` – E1: container startup time
+- `benchmark_resources.py` – E2: container CPU and memory usage (one run);
+  `run_e2.py` runs all E2 repetitions in randomized blocks
+- `run_e3.py` – E3: throughput and latency at 10, 50 and 200 VUs
+- `load_e2.js`, `load_e3.js` – Grafana k6 load scripts
 
-### Measured data
+## Usage
 
-Measure data can be found in [Relases](https://github.com/michlblan/DockerPodmanComparativeStudyScripts/releases/tag/DataRelease)
+1. Build the image as `experiment-api:1` and load it into Docker,
+   rootful Podman and rootless Podman.
+2. Run the scripts from the repository root; results are written to
+   `results/`. Rootful configurations are started with `sudo`.
 
+## Measured data
 
+The raw data are available in the
+[DataRelease](https://github.com/michlblan/DockerPodmanComparativeStudyScripts/releases/tag/DataRelease)
+release.
